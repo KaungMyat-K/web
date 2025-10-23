@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <title>MBC - Products</title>
+    <style>
+      :root {
+        --primary-color: #16a34a;
+        --text-color: #d1d5db;
+        --text-hover-color: #16a34a;
+        --btn-hover-color: #15803d;
+      }
+      body {
+        font-family: "Ubuntu", sans-serif;
+      }
+
+      /* FIXED: Animation classes - Start with normal position */
+      .fade-in-up {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .fade-in-up.pre-animate {
+        opacity: 0;
+        transition: all 0.6s ease-out;
+      }
+
+      .fade-in-up.animated {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-animation > * {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .stagger-animation.pre-animate > * {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.5s ease-out;
+      }
+
+      .stagger-animation.animated > * {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(22, 163, 74, 0.15);
+      }
+
+      .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .feature-icon {
+        background: linear-gradient(135deg, #16a34a, #0d8a3c);
+      }
+
+      /* Auto-scroll animation for testimonials */
+      .auto-scroll-container {
+        animation: auto-scroll 40s linear infinite;
+      }
+
+      .auto-scroll-container:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes auto-scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(-100% / 2));
+        }
+      }
+
+      /* Hide scrollbar */
+      .relative {
+        overflow: hidden;
+      }
+
+      .card-item:hover {
+        border-color: #12dd99 !important;
+      }
+    </style>
+  </head>
+  <body class="bg-black min-h-screen">
+    <nav class="backdrop-blur-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex items-center gap-2">
+            <img src="./img/logo.png" alt="MBC Logo" class="h-8 w-8" />
+            <span class="flex items-center space-x-1 font-bold text-[15px]">
+              <span class="text-white">MBC</span>
+              <span class="text-green-600"
+                >SD<span class="w-1 h-1 bg-green-600 inline-block ml-0.5"></span
+              ></span>
+            </span>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex gap-8 text-[15px]">
+            <a
+              href="#"
+              class="text-[var(--text-color)] hover:text-[var(--text-hover-color)] transition duration-300"
+              >Products</a
+            >
+            <a
+              href="#"
+              class="text-[var(--text-color)] hover:text-[var(--text-hover-color)] transition duration-300"
+              >About Us</a
+            >
+            <a
+              href="#"
+              class="text-[var(--text-color)] hover:text-[var(--text-hover-color)] transition duration-300"
+              >Packages</a
+            >
+          </div>
+
+          <!-- Auth Buttons (Desktop) -->
+          <div class="hidden md:flex gap-4 text-[15px]">
+            <button
+              class="text-[var(--text-color)] hover:text-[var(--text-hover-color)] transition font-medium"
+            >
+              Log In
+            </button>
+            <button
+              class="bg-[var(--primary-color)] font-medium px-4 py-2 rounded-xl hover:bg-[var(--btn-hover-color)] transition duration-300"
+            >
+              Sign Up
+            </button>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="menuBtn"
+            class="md:hidden flex flex-col gap-1 focus:outline-none"
+          >
+            <div
+              class="w-5 h-0.5 bg-green-600 transition-all duration-300"
+            ></div>
+            <div
+              class="w-5 h-0.5 bg-green-500 transition-all duration-300"
+            ></div>
+            <div
+              class="w-5 h-0.5 bg-green-600 transition-all duration-300"
+            ></div>
+          </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div
+          id="mobileMenu"
+          class="hidden md:hidden pb-4 text-[15px] absolute top-16 left-0 right-0 bg-black/95 backdrop-blur-sm"
+        >
+          <a
+            href="#"
+            class="block px-4 py-2 text-[var(--text-color)] hover:text-[var(--text-hover-color)] rounded transition duration-300"
+            >Products</a
+          >
+          <a
+            href="#"
+            class="block px-4 py-2 text-[var(--text-color)] hover:text-[var(--text-hover-color)] rounded transition duration-300"
+            >About Us</a
+          >
+          <a
+            href="#"
+            class="block px-4 py-2 text-[var(--text-color)] hover:text-[var(--text-hover-color)] rounded transition duration-300"
+            >Packages</a
+          >
+          <div class="flex gap-2 px-4 py-2">
+            <button
+              class="flex-1 text-[var(--text-color)] hover:text-[var(--text-hover-color)] px-2 py-1 rounded transition duration-300"
+            >
+              Log In
+            </button>
+            <button
+              class="flex-1 bg-[var(--primary-color)] px-2 py-1 rounded-xl hover:bg-[var(--btn-hover-color)] transition duration-300"
+            >
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="hero-section py-20 md:py-32 border-b border-green-800 shadow-[0_10px_25px_-5px_rgba(16,185,129,0.4)]"
+    >
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="fade-in-up pre-animate">
+            <span
+              class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 block"
+            >
+              QR <span class="text-[var(--primary-color)]">O</span>rdering
+              System
+            </span>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-lg">
+              Revolutionize your dining experience with MBC SD's QR Code
+              Ordering system. Effortlessly browse menus, place orders, and make
+              payments directly from your smartphone. Enhance customer
+              satisfaction and streamline operations with our innovative
+              solution.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button
+                class="bg-[var(--primary-color)] hover:bg-[var(--btn-hover-color)] text-white px-6 py-3 rounded-xl font-medium transition duration-300"
+              >
+                Get Started
+              </button>
+              <button
+                class="border border-[var(--primary-color)] text-[var(--primary-color)] hover:bg-[var(--primary-color)] hover:text-white px-6 py-3 rounded-xl font-medium transition duration-300"
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+          <div class="flex justify-center fade-in-up pre-animate">
+            <div class="w-64 h-64 flex items-center justify-center">
+              <img
+                src="./img/pdt_pic.png"
+                alt="QR Code Ordering Demo"
+                class="w-[440px] h-[440px] rounded-xl object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- how it works section -->
+    <section class="py-12 md:py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+          How It Works
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="text-center">
+            <div
+              class="w-16 h-16 rounded-full bg-[var(--primary-color)] flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-white font-bold text-xl">1</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Scan QR Code</h3>
+            <p class="text-gray-400 text-sm">
+              Customer scans the QR code on their table using smartphone camera
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="text-center">
+            <div
+              class="w-16 h-16 rounded-full bg-[var(--primary-color)] flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-white font-bold text-xl">2</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Browse Menu</h3>
+            <p class="text-gray-400 text-sm">
+              Digital menu opens instantly with categories, prices, and images
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="text-center">
+            <div
+              class="w-16 h-16 rounded-full bg-[var(--primary-color)] flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-white font-bold text-xl">3</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Place Order</h3>
+            <p class="text-gray-400 text-sm">
+              Select items, add special instructions, and submit order directly
+              to kitchen
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="text-center">
+            <div
+              class="w-16 h-16 rounded-full bg-[var(--primary-color)] flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-white font-bold text-xl">4</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Pay & Enjoy</h3>
+            <p class="text-gray-400 text-sm">
+              Secure payment processing and food delivered to your table
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- key features section -->
+    <section class="py-4 md:py-8">
+      <div class="max-w-4xl mx-auto px-4">
+        <h1
+          class="text-3xl md:text-4xl font-bold text-white text-center mb-12 fade-in-up pre-animate"
+        >
+          Key Features
+        </h1>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-8 stagger-animation pre-animate"
+        >
+          <!-- Feature 1 -->
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >QR Code Menu Access</span
+              >
+              <span class="text-gray-400"
+                >Easily access the menu by scanning the QR code on your
+                table.</span
+              >
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Instant Order Processing</span
+              >
+              <span class="text-gray-400"
+                >Orders go directly to the kitchen, reducing wait times
+                significantly.</span
+              >
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Secure Mobile Payments</span
+              >
+              <span class="text-gray-400"
+                >Pay directly from your phone with multiple secure payment
+                options.</span
+              >
+            </div>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Real-time Order Tracking</span
+              >
+              <span class="text-gray-400"
+                >Track your order status in real-time from preparation to
+                serving.</span
+              >
+            </div>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Special Requests & Customization</span
+              >
+              <span class="text-gray-400"
+                >Easily add special instructions and customize your
+                orders.</span
+              >
+            </div>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Contactless & Hygienic</span
+              >
+              <span class="text-gray-400"
+                >Minimize physical contact for a safer dining experience.</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UI Gallery Section -->
+    <section class="py-4 md:py-8">
+      <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+          UI Gallery
+        </h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <!-- Left Side - Phone Mockup -->
+          <div class="flex justify-center lg:justify-center">
+            <div class="relative">
+              <!-- Phone frame with fixed size -->
+              <img
+                src="./img/phone.png"
+                alt="Phone Frame"
+                class="w-64 h-[540px] object-contain relative z-10"
+              />
+
+              <!-- Screen content positioned absolutely within the phone frame -->
+              <div
+                class="absolute top-[3%] left-[4%] w-[92%] h-[94%] bg-cover bg-center rounded-[2rem] z-0"
+                style="background-image: url('./img/menu.png')"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Right Side - Controls and Content -->
+          <div class="space-y-8">
+            <!-- Device Type Buttons -->
+            <div class="flex gap-3 mb-6">
+              <button
+                class="p-3 rounded-lg bg-[var(--primary-color)] text-black font-bold transition duration-300 hover:bg-[var(--btn-hover-color)]"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"
+                  />
+                </svg>
+              </button>
+              <button
+                class="p-3 rounded-lg text-[var(--primary-color)] transition duration-300 border border-[var(--primary-color)] hover:bg-[var(--primary-color)] hover:text-black"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="size-6"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10.5 19.5h3m-6.75 2.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-15a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 4.5v15a2.25 2.25 0 0 0 2.25 2.25Z"
+                  />
+                </svg>
+              </button>
+              <button
+                class="p-3 rounded-lg text-[var(--primary-color)] transition duration-300 border border-[var(--primary-color)] hover:bg-[var(--primary-color)] hover:text-black"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Content Description with Navigation Buttons on sides -->
+            <div class="relative">
+              <!-- Left Navigation Button -->
+              <button
+                class="absolute left-0 top-1/2 transform -translate-y-1/2 flex items-center justify-center w-12 h-12 rounded-full border border-[var(--primary-color)] text-[var(--primary-color)] font-medium transition duration-300 hover:border-green-400 hover:text-green-400"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+
+              <!-- Content in the middle -->
+              <div class="mb-6 mx-16">
+                <!-- Added mx-16 for side spacing -->
+                <span
+                  class="text-xl font-bold mb-5 block text-[var(--primary-color)]"
+                  >Menu <span class="text-white">Screen</span></span
+                >
+                <span class="text-md text-white block mb-2">Features</span>
+                <p class="text-gray-300">
+                  Experience our intuitive QR ordering interface with seamless
+                  navigation, real-time menu updates, and secure payment
+                  processing. The mobile-first design ensures optimal
+                  performance across all devices.
+                </p>
+              </div>
+
+              <!-- Right Navigation Button -->
+              <button
+                class="absolute right-0 top-1/2 transform -translate-y-1/2 flex items-center justify-center w-12 h-12 rounded-full border border-[var(--primary-color)] text-[var(--primary-color)] font-medium transition duration-300 hover:border-green-400 hover:text-green-400"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits & Results Section -->
+    <section class="py-4 md:py-8">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+          Benefits & Results
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Benefit 1 -->
+          <div class="text-center p-6">
+            <div class="text-4xl font-bold text-[var(--primary-color)] mb-3">
+              40%
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Faster Service</h3>
+            <p class="text-gray-400 text-sm">
+              Reduced order processing time and faster table turnover
+            </p>
+          </div>
+
+          <!-- Benefit 2 -->
+          <div class="text-center p-6">
+            <div class="text-4xl font-bold text-[var(--primary-color)] mb-3">
+              25%
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Higher Revenue</h3>
+            <p class="text-gray-400 text-sm">
+              Increased average order value with digital upselling
+            </p>
+          </div>
+
+          <!-- Benefit 3 -->
+          <div class="text-center p-6">
+            <div class="text-4xl font-bold text-[var(--primary-color)] mb-3">
+              60%
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Order Accuracy</h3>
+            <p class="text-gray-400 text-sm">
+              Fewer order errors with direct digital transmission
+            </p>
+          </div>
+
+          <!-- Benefit 4 -->
+          <div class="text-center p-6">
+            <div class="text-4xl font-bold text-[var(--primary-color)] mb-3">
+              4.8★
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Customer Rating</h3>
+            <p class="text-gray-400 text-sm">
+              Higher satisfaction with contactless experience
+            </p>
+          </div>
+        </div>
+
+        <!-- Additional Benefits -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Cost Reduction</span
+              >
+              <span class="text-gray-400"
+                >Save on printing costs and optimize staff allocation</span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Real-time Analytics</span
+              >
+              <span class="text-gray-400"
+                >Make data-driven decisions with comprehensive insights</span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Customer Loyalty</span
+              >
+              <span class="text-gray-400"
+                >Build lasting relationships with personalized experiences</span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div
+              class="feature-icon w-8 h-8 rounded flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                />
+              </svg>
+            </div>
+            <div>
+              <span class="text-lg font-bold text-white block mb-2"
+                >Hygiene & Safety</span
+              >
+              <span class="text-gray-400"
+                >Contactless operations ensure safer dining environment</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- why choose section -->
+    <section class="py-4 md:py-8">
+      <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+          Why Choose QR Code Ordering System?
+        </h1>
+
+        <div class="columns-1 md:columns-3 gap-6 space-y-6">
+          <!-- Feature 1 - Short -->
+          <div
+            class="break-inside-avoid p-6 rounded-2xl bg-gray-800/50 border border-gray-700"
+          >
+            <div class="flex items-center gap-4 mb-3">
+              <span class="text-3xl font-bold text-[var(--primary-color)]"
+                >01</span
+              >
+              <span class="text-lg font-bold text-white">
+                Streamlined Ordering</span
+              >
+            </div>
+            <span class="text-gray-400">
+              Quick and easy ordering process through QR codes.
+            </span>
+          </div>
+
+          <!-- Feature 2 - Medium -->
+          <div
+            class="break-inside-avoid p-6 rounded-2xl bg-gray-800/50 border border-gray-700"
+          >
+            <div class="flex items-center gap-4 mb-3">
+              <span class="text-3xl font-bold text-[var(--primary-color)]"
+                >02</span
+              >
+              <span class="text-lg font-bold text-white"
+                >Enhanced Customer Experience</span
+              >
+            </div>
+            <span class="text-gray-400">
+              Provide a modern, contactless dining experience that customers
+              love. Let guests browse menus, place orders, and make payments
+              easily from their smartphones. Enhance satisfaction and streamline
+              service with an effortless digital solution.
+            </span>
+          </div>
+
+          <!-- Feature 3 - Long -->
+          <div
+            class="break-inside-avoid p-6 rounded-2xl bg-gray-800/50 border border-gray-700"
+          >
+            <div class="flex items-center gap-4 mb-3">
+              <span class="text-3xl font-bold text-[var(--primary-color)]"
+                >03</span
+              >
+              <span class="text-lg font-bold text-white"
+                >Increased Operational Efficiency
+              </span>
+            </div>
+            <span class="text-gray-400">
+              Reduce staffing costs and minimize order errors with automated
+              order processing. Orders go directly to the kitchen, streamlining
+              operations and allowing staff to focus on food quality and
+              customer service rather than order taking. This significantly
+              improves overall restaurant efficiency and reduces wait times.
+            </span>
+          </div>
+
+          <!-- Feature 4 - Very Long -->
+          <div
+            class="break-inside-avoid p-6 rounded-2xl bg-gray-800/50 border border-gray-700"
+          >
+            <div class="flex items-center gap-4 mb-3">
+              <span class="text-3xl font-bold text-[var(--primary-color)]"
+                >04</span
+              >
+              <span class="text-lg font-bold text-white"
+                >Real-time Menu Management</span
+              >
+            </div>
+            <span class="text-gray-400">
+              Update menus, prices, and special offers instantly across all
+              tables without the need for reprinting physical menus. This
+              flexibility allows restaurants to adapt quickly to market changes,
+              manage inventory effectively, and promote daily specials with
+              ease. The system also enables dynamic pricing and seasonal menu
+              updates, giving you complete control over your offerings and
+              pricing strategy in real-time.
+            </span>
+          </div>
+
+          <!-- Feature 5 - Short -->
+          <div
+            class="break-inside-avoid p-6 rounded-2xl bg-gray-800/50 border border-gray-700"
+          >
+            <div class="flex items-center gap-4 mb-3">
+              <span class="text-3xl font-bold text-[var(--primary-color)]"
+                >05</span
+              >
+              <span class="text-lg font-bold text-white">Data Analytics</span>
+            </div>
+            <span class="text-gray-400">
+              Get valuable business insights and customer behavior data to make
+              smarter decisions. Understand what drives your customers and how
+              your business performs in real time. Turn analytics into action
+              and achieve measurable growth.
+            </span>
+          </div>
+
+          <!-- Feature 6 - Medium -->
+          <div
+            class="break-inside-avoid p-6 rounded-2xl bg-gray-800/50 border border-gray-700"
+          >
+            <div class="flex items-center gap-4 mb-3">
+              <span class="text-3xl font-bold text-[var(--primary-color)]"
+                >06</span
+              >
+              <span class="text-lg font-bold text-white"
+                >Contactless Safety</span
+              >
+            </div>
+            <span class="text-gray-400">
+              Minimize physical contact between staff and customers for a safer
+              dining environment while maintaining excellent service quality and
+              customer satisfaction throughout the entire dining experience.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- what our clients say section -->
+    <section class="py-8 md:py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <h1 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">
+          What our users are saying
+        </h1>
+
+        <!-- Testimonials Horizontal Scroll -->
+        <div class="relative overflow-hidden mb-12">
+          <div
+            class="flex flex-nowrap gap-6 items-start auto-scroll-container"
+            style="width: max-content"
+          >
+            <!-- Original Cards -->
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">
+                  This QR system transformed our restaurant. Orders come
+                  directly to kitchen!
+                </p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">RS</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Ravi Sharma</h4>
+                    <p class="text-gray-400 text-sm">Owner, Spice Garden</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">
+                  Our table turnover increased by 35% and staff can focus on
+                  quality service instead of taking orders. Best investment we
+                  made this year!
+                </p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">MP</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Maria Perez</h4>
+                    <p class="text-gray-400 text-sm">Manager, Café Europa</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">
+                  Customers love the contactless experience. We've seen 28% more
+                  repeat business and higher average order values with digital
+                  upselling. The analytics dashboard helps us make data-driven
+                  decisions about our menu and staffing. This system has
+                  revolutionized how we operate.
+                </p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">TJ</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Tom Johnson</h4>
+                    <p class="text-gray-400 text-sm">CEO, Urban Bistro</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">Profits up 22%. Easy setup.</p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">SK</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Sarah Kim</h4>
+                    <p class="text-gray-400 text-sm">Owner, Fusion House</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">
+                  The contactless system gave us a competitive edge. Customers
+                  feel safer and our operational costs dropped significantly
+                  while maintaining excellent service quality throughout the
+                  dining experience.
+                </p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">AL</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Alex Lee</h4>
+                    <p class="text-gray-400 text-sm">Manager, Blue Ocean</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Duplicated Cards for Seamless Loop -->
+            <div
+              class="card-itemrounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">
+                  This QR system transformed our restaurant. Orders come
+                  directly to kitchen!
+                </p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">RS</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Ravi Sharma</h4>
+                    <p class="text-gray-400 text-sm">Owner, Spice Garden</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">
+                  Our table turnover increased by 35% and staff can focus on
+                  quality service instead of taking orders. Best investment we
+                  made this year!
+                </p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">MP</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Maria Perez</h4>
+                    <p class="text-gray-400 text-sm">Manager, Café Europa</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">
+                  Customers love the contactless experience. We've seen 28% more
+                  repeat business and higher average order values with digital
+                  upselling. The analytics dashboard helps us make data-driven
+                  decisions about our menu and staffing. This system has
+                  revolutionized how we operate.
+                </p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">TJ</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Tom Johnson</h4>
+                    <p class="text-gray-400 text-sm">CEO, Urban Bistro</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">Profits up 22%. Easy setup.</p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">SK</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Sarah Kim</h4>
+                    <p class="text-gray-400 text-sm">Owner, Fusion House</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="card-item rounded-lg p-6 relative border border-[var(--primary-color)] hover:border-green-500 flex-shrink-0 max-w-xs"
+            >
+              <div class="absolute top-4 left-4">
+                <img src="./img/quote.png" alt="Quote" class="w-7 h-7" />
+              </div>
+              <div class="pt-8 pl-2">
+                <p class="text-gray-300 mb-6">
+                  The contactless system gave us a competitive edge. Customers
+                  feel safer and our operational costs dropped significantly
+                  while maintaining excellent service quality throughout the
+                  dining experience.
+                </p>
+                <div class="flex items-center gap-4 pt-4">
+                  <div
+                    class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center"
+                  >
+                    <span class="text-white font-bold">AL</span>
+                  </div>
+                  <div>
+                    <h4 class="text-white">Alex Lee</h4>
+                    <p class="text-gray-400 text-sm">Manager, Blue Ocean</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+          <div class="text-center">
+            <div class="text-3xl font-bold text-[var(--primary-color)] mb-2">
+              500+
+            </div>
+            <div class="text-gray-400 text-sm">Restaurants Using</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-[var(--primary-color)] mb-2">
+              1M+
+            </div>
+            <div class="text-gray-400 text-sm">Orders Processed</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-[var(--primary-color)] mb-2">
+              4.8
+            </div>
+            <div class="text-gray-400 text-sm">Average Rating</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-[var(--primary-color)] mb-2">
+              98%
+            </div>
+            <div class="text-gray-400 text-sm">Customer Satisfaction</div>
+          </div>
+        </div>
+
+        <!-- Client Logos -->
+        <div class="text-center">
+          <h3 class="text-lg font-bold text-white mb-6">
+            Trusted By Leading Restaurants
+          </h3>
+          <div
+            class="flex flex-wrap justify-center items-center gap-8 opacity-60"
+          >
+            <img
+              src="./img/p1.png"
+              alt="Café Europa"
+              class="w-48 object-contain"
+            />
+            <img
+              src="./img/p2.png"
+              alt="Café Europa"
+              class="w-48 object-contain"
+            />
+            <img
+              src="./img/p3.png"
+              alt="Café Europa"
+              class="w-48 object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-2xl md:text-3xl font-bold text-white text-center mb-4">
+          Choose the value-packed plan that fits you best
+        </h1>
+        <p class="text-lg text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+          Every plan includes our core QR ordering system. Upgrade for advanced
+          features that scale with your business.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Essential Plan -->
+          <div
+            class="bg-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-[var(--primary-color)] transition duration-300"
+          >
+            <div class="mb-6">
+              <h3 class="text-xl font-bold text-white mb-2">Essential</h3>
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-bold text-white">$49</span>
+                <span class="text-gray-400">/month</span>
+              </div>
+              <p class="text-gray-400 text-sm mt-2">
+                Perfect for getting started
+              </p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+              <div>
+                <span class="text-white font-semibold"
+                  >Core Features Included</span
+                >
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">QR Code Ordering System</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Basic Menu Management</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Up to 100 Orders/Month</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Email Support</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-600 transition duration-300"
+            >
+              Start Free Trial
+            </button>
+          </div>
+
+          <!-- Growth Plan (Featured) -->
+          <div
+            class="bg-gray-800 rounded-2xl p-8 border-2 border-[var(--primary-color)]"
+          >
+            <div class="mb-6">
+              <div class="flex items-center gap-3 mb-2">
+                <h3 class="text-xl font-bold text-white">Growth</h3>
+                <span
+                  class="bg-[var(--primary-color)] text-black px-3 py-1 rounded-full text-sm font-bold whitespace-nowrap"
+                  >BEST VALUE</span
+                >
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-bold text-white">$99</span>
+                <span class="text-gray-400">/month</span>
+              </div>
+              <p class="text-gray-400 text-sm mt-2">
+                Everything you need to grow
+              </p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+              <div>
+                <span class="text-white font-semibold"
+                  >All Essential Features +</span
+                >
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Unlimited Orders</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Advanced Analytics</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Priority Support</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Custom Branding</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-[var(--primary-color)] text-black font-bold rounded-lg hover:bg-[var(--btn-hover-color)] transition duration-300"
+            >
+              Get Started Now
+            </button>
+          </div>
+
+          <!-- Scale Plan -->
+          <div
+            class="bg-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-[var(--primary-color)] transition duration-300"
+          >
+            <div class="mb-6">
+              <h3 class="text-xl font-bold text-white mb-2">Scale</h3>
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-bold text-white">$199</span>
+                <span class="text-gray-400">/month</span>
+              </div>
+              <p class="text-gray-400 text-sm mt-2">
+                For multi-location businesses
+              </p>
+            </div>
+
+            <div class="space-y-4 mb-8">
+              <div>
+                <span class="text-white font-semibold"
+                  >All Growth Features +</span
+                >
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Multi-Location Management</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Dedicated Account Manager</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">Custom API Access</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <div
+                    class="w-5 h-5 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0"
+                  >
+                    <svg
+                      class="w-3 h-3 text-black"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <span class="text-sm">White-label Solution</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="w-full py-3 bg-gray-700 text-white rounded-lg font-medium hover:bg-gray-600 transition duration-300"
+            >
+              Contact Sales
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-12">FAQ</h1>
+
+        <div class="space-y-6">
+          <!-- FAQ Item 1 -->
+          <div class="p-6 border-b border-[var(--primary-color)]">
+            <div
+              class="flex items-start justify-between gap-4 cursor-pointer"
+              onclick="toggleFAQ(1)"
+            >
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-white mb-2">
+                  How does the QR code ordering system work?
+                </h3>
+                <div id="answer-1" class="hidden">
+                  <p class="text-green-600">
+                    Customers scan the QR code on their table using their
+                    smartphone camera, which opens your digital menu. They can
+                    browse items, customize orders, and pay directly through
+                    their device. Orders are instantly sent to your kitchen.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="w-6 h-6 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+              >
+                <span id="icon-1" class="text-black font-bold text-sm">+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="p-6 border-b border-[var(--primary-color)]">
+            <div
+              class="flex items-start justify-between gap-4 cursor-pointer"
+              onclick="toggleFAQ(2)"
+            >
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-white mb-2">
+                  What devices are supported?
+                </h3>
+                <div id="answer-2" class="hidden">
+                  <p class="text-green-600">
+                    Our system works on any smartphone with a camera - both iOS
+                    and Android devices. No app download is required; customers
+                    simply use their phone's camera and browser.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="w-6 h-6 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+              >
+                <span id="icon-2" class="text-black font-bold text-sm">+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="p-6 border-b border-[var(--primary-color)]">
+            <div
+              class="flex items-start justify-between gap-4 cursor-pointer"
+              onclick="toggleFAQ(3)"
+            >
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-white mb-2">
+                  How long does setup take?
+                </h3>
+                <div id="answer-3" class="hidden">
+                  <p class="text-green-600">
+                    Most restaurants can get set up and running within 24 hours.
+                    We provide step-by-step guidance for menu upload, staff
+                    training, and QR code placement.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="w-6 h-6 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+              >
+                <span id="icon-3" class="text-black font-bold text-sm">+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 4 -->
+          <div class="p-6 border-b border-[var(--primary-color)]">
+            <div
+              class="flex items-start justify-between gap-4 cursor-pointer"
+              onclick="toggleFAQ(4)"
+            >
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-white mb-2">
+                  What payment methods are supported?
+                </h3>
+                <div id="answer-4" class="hidden">
+                  <p class="text-green-600">
+                    We support all major payment methods including credit/debit
+                    cards, digital wallets (Apple Pay, Google Pay), and popular
+                    payment gateways. All transactions are secure and encrypted.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="w-6 h-6 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+              >
+                <span id="icon-4" class="text-black font-bold text-sm">+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 5 -->
+          <div class="p-6 border-b border-[var(--primary-color)]">
+            <div
+              class="flex items-start justify-between gap-4 cursor-pointer"
+              onclick="toggleFAQ(5)"
+            >
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-white mb-2">
+                  Can I update my menu in real-time?
+                </h3>
+                <div id="answer-5" class="hidden">
+                  <p class="text-green-600">
+                    Yes! You can update menu items, prices, descriptions, and
+                    availability in real-time through our dashboard. Changes
+                    appear instantly across all tables.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="w-6 h-6 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+              >
+                <span id="icon-5" class="text-black font-bold text-sm">+</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Item 6 -->
+          <div class="p-6 border-b border-[var(--primary-color)]">
+            <div
+              class="flex items-start justify-between gap-4 cursor-pointer"
+              onclick="toggleFAQ(6)"
+            >
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-white mb-2">
+                  Is there a contract or long-term commitment?
+                </h3>
+                <div id="answer-6" class="hidden">
+                  <p class="text-green-600">
+                    No long-term contracts required. All our plans are
+                    month-to-month. You can upgrade, downgrade, or cancel your
+                    subscription at any time.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="w-6 h-6 bg-[var(--primary-color)] rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+              >
+                <span id="icon-6" class="text-black font-bold text-sm">+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-gray-900 border-t border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div class="md:col-span-2">
+            <div class="flex items-center gap-2 mb-4">
+              <img src="./img/logo.png" alt="MBC Logo" class="h-8 w-8" />
+              <span class="flex items-center space-x-1 font-bold text-lg">
+                <span class="text-white">MBC</span>
+                <span class="text-green-600"
+                  >SD<span
+                    class="w-1 h-1 bg-green-600 inline-block ml-0.5"
+                  ></span
+                ></span>
+              </span>
+            </div>
+            <p class="text-gray-400 mb-6 max-w-md">
+              Revolutionizing restaurant operations with innovative QR code
+              ordering solutions. Enhance customer experience and streamline
+              your business.
+            </p>
+            <div class="flex gap-4">
+              <!-- Social Media Icons -->
+              <a
+                href="#"
+                class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-white font-bold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+                  >Products</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+                  >Pricing</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="text-white font-bold mb-4">Contact Us</h3>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+                hello@mbcsd.com
+              </li>
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  />
+                </svg>
+                +95 9450022930,+95 9781219038
+              </li>
+              <li class="flex items-start gap-2">
+                <svg
+                  class="w-4 h-4 mt-0.5 flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                Location: Room No.(402), 3rd Floor, Building - 14, MICT Park,
+                Hlaing Township, Yangon
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <div class="text-gray-400 text-sm mb-4 md:mb-0">
+            &copy; 2024 MBC SD. All rights reserved.
+          </div>
+          <div class="flex gap-6 text-sm">
+            <a
+              href="#"
+              class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+              >Terms of Service</a
+            >
+            <a
+              href="#"
+              class="text-gray-400 hover:text-[var(--primary-color)] transition duration-300"
+              >Cookie Policy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu functionality
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuBtn.addEventListener("click", () => {
+        if (mobileMenu.classList.contains("hidden")) {
+          // Open menu
+          mobileMenu.classList.remove("hidden");
+        } else {
+          // Close menu
+          mobileMenu.classList.add("hidden");
+        }
+      });
+
+      // Animation on scroll
+      document.addEventListener("DOMContentLoaded", function () {
+        const animatedElements = document.querySelectorAll(
+          ".fade-in-up, .stagger-animation"
+        );
+
+        // Initially set all elements to pre-animate state
+        animatedElements.forEach((el) => {
+          if (!el.classList.contains("pre-animate")) {
+            el.classList.add("pre-animate");
+          }
+        });
+
+        // Function to check if element is in viewport
+        function isInViewport(element) {
+          const rect = element.getBoundingClientRect();
+          return (
+            rect.top <=
+              (window.innerHeight || document.documentElement.clientHeight) *
+                0.85 && rect.bottom >= 0
+          );
+        }
+
+        // Function to handle scroll animation
+        function handleScrollAnimation() {
+          animatedElements.forEach((el) => {
+            if (isInViewport(el) && el.classList.contains("pre-animate")) {
+              el.classList.remove("pre-animate");
+              el.classList.add("animated");
+
+              // For stagger animations, add delay to children
+              if (el.classList.contains("stagger-animation")) {
+                const children = el.children;
+                for (let i = 0; i < children.length; i++) {
+                  children[i].style.transitionDelay = `${i * 0.1}s`;
+                }
+              }
+            }
+          });
+        }
+
+        // Initial check
+        handleScrollAnimation();
+
+        // Listen for scroll events
+        window.addEventListener("scroll", handleScrollAnimation);
+      });
+
+      // JavaScript for auto-scroll that works better with dynamic content
+      document.addEventListener("DOMContentLoaded", function () {
+        const scrollContainer = document.querySelector(".hover\\:pause-scroll");
+
+        // Duplicate content for seamless loop
+        const content = scrollContainer.innerHTML;
+        scrollContainer.innerHTML = content + content;
+
+        // Reset animation when it completes
+        scrollContainer.addEventListener("animationiteration", () => {
+          scrollContainer.style.animation = "none";
+          setTimeout(() => {
+            scrollContainer.style.animation = "auto-scroll 30s linear infinite";
+          }, 10);
+        });
+      });
+
+      function toggleFAQ(number) {
+        const answer = document.getElementById(`answer-${number}`);
+        const icon = document.getElementById(`icon-${number}`);
+
+        if (answer.classList.contains("hidden")) {
+          // Show answer
+          answer.classList.remove("hidden");
+          icon.textContent = "-";
+        } else {
+          // Hide answer
+          answer.classList.add("hidden");
+          icon.textContent = "+";
+        }
+      }
+    </script>
+  </body>
+</html>
